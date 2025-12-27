@@ -9,12 +9,7 @@ from sklearn.impute import SimpleImputer
 from sklearn.linear_model import LinearRegression
 from sklearn.pipeline import Pipeline
 from sklearn.preprocessing import OneHotEncoder
-from zenml import ArtifactConfig, step
-from zenml.client import Client
-
-# Get the active experiment tracker from ZenML
-experiment_tracker = Client().active_stack.experiment_tracker
-from zenml import Model
+from zenml import ArtifactConfig, Model, step
 
 model = Model(
     name="prices_predictor",
@@ -24,7 +19,7 @@ model = Model(
 )
 
 
-@step(enable_cache=False, experiment_tracker=experiment_tracker.name, model=model)
+@step(enable_cache=False, model=model)
 def model_building_step(
     X_train: pd.DataFrame, y_train: pd.Series
 ) -> Annotated[Pipeline, ArtifactConfig(name="sklearn_pipeline", is_model_artifact=True)]:

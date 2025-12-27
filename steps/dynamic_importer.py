@@ -1,3 +1,4 @@
+import numpy as np
 import pandas as pd
 from zenml import step
 
@@ -49,6 +50,10 @@ def dynamic_importer() -> str:
     }
 
     df = pd.DataFrame(data)
+
+    # Replace any NaN, Infinity, or -Infinity values with None for JSON compliance
+    df = df.replace([np.inf, -np.inf], np.nan)
+    df = df.where(pd.notnull(df), None)
 
     # Convert the DataFrame to a JSON string
     json_data = df.to_json(orient="split")

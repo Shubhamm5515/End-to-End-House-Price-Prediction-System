@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>House Price Predictor</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🏠 House Price Predictor</h1>
+            <p class="subtitle">AI-Powered Real Estate Valuation</p>
+        </header>
+
+        <div class="status-bar">
+            <div class="status-item">
+                <span class="status-label">API Status:</span>
+                <span id="api-status" class="status-value">Checking...</span>
+            </div>
+            <div class="status-item">
+                <span class="status-label">Model:</span>
+                <span id="model-status" class="status-value">Loading...</span>
+            </div>
+        </div>
+
+        <div class="main-content">
+            <div class="form-section">
+                <h2>Property Details</h2>
+                <form id="prediction-form">
+                    <div class="form-group">
+                        <h3>Basic Information</h3>
+                        <div class="input-row">
+                            <div class="input-group">
+                                <label for="order">Order</label>
+                                <input type="number" id="order" name="order" value="1" required>
+                            </div>
+                            <div class="input-group">
+                                <label for="pid">Property ID</label>
+                                <input type="number" id="pid" name="pid" value="526301100" required>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <h3>Property Characteristics</h3>
+                        <div class="input-row">
+                            <div class="input-group">
+                                <label for="ms_subclass">Building Class</label>
+                                <input type="number" id="ms_subclass" name="ms_subclass" value="60" required>
+                            </div>
+                            <div class="input-group">
+                                <label for="overall_qual">Quality (1-10)</label>
+                                <input type="number" id="overall_qual" name="overall_qual" value="7" min="1" max="10" required>
+                            </div>
+                            <div class="input-group">
+                                <label for="overall_cond">Condition (1-10)</label>
+                                <input type="number" id="overall_cond" name="overall_cond" value="5" min="1" max="10" required>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <h3>Lot Information</h3>
+                        <div class="input-row">
+                            <div class="input-group">
+                                <label for="lot_frontage">Lot Frontage (ft)</label>
+                                <input type="number" id="lot_frontage" name="lot_frontage" value="65" step="0.1" required>
+                            </div>
+                            <div class="input-group">
+                                <label for="lot_area">Lot Area (sq ft)</label>
+                                <input type="number" id="lot_area" name="lot_area" value="8450" required>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <h3>Building Details</h3>
+                        <div class="input-row">
+                            <div class="input-group">
+                                <label for="year_built">Year Built</label>
+                                <input type="number" id="year_built" name="year_built" value="2003" required>
+                            </div>
+                            <div class="input-group">
+                                <label for="year_remod_add">Year Remodeled</label>
+                                <input type="number" id="year_remod_add" name="year_remod_add" value="2003" required>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <h3>Square Footage</h3>
+                        <div class="input-row">
+                            <div class="input-group">
+                                <label for="gr_liv_area">Living Area (sq ft)</label>
+                                <input type="number" id="gr_liv_area" name="gr_liv_area" value="1710" required>
+                            </div>
+                            <div class="input-group">
+                                <label for="first_flr_sf">1st Floor (sq ft)</label>
+                                <input type="number" id="first_flr_sf" name="first_flr_sf" value="856" required>
+                            </div>
+                            <div class="input-group">
+                                <label for="second_flr_sf">2nd Floor (sq ft)</label>
+                                <input type="number" id="second_flr_sf" name="second_flr_sf" value="854" required>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <h3>Basement</h3>
+                        <div class="input-row">
+                            <div class="input-group">
+                                <label for="total_bsmt_sf">Total Basement (sq ft)</label>
+                                <input type="number" id="total_bsmt_sf" name="total_bsmt_sf" value="856" required>
+                            </div>
+                            <div class="input-group">
+                                <label for="bsmtfin_sf_1">Finished Type 1</label>
+                                <input type="number" id="bsmtfin_sf_1" name="bsmtfin_sf_1" value="706" required>
+                            </div>
+                            <div class="input-group">
+                                <label for="bsmtfin_sf_2">Finished Type 2</label>
+                                <input type="number" id="bsmtfin_sf_2" name="bsmtfin_sf_2" value="0" required>
+                            </div>
+                            <div class="input-group">
+                                <label for="bsmt_unf_sf">Unfinished</label>
+                                <input type="number" id="bsmt_unf_sf" name="bsmt_unf_sf" value="150" required>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <h3>Rooms & Bathrooms</h3>
+                        <div class="input-row">
+                            <div class="input-group">
+                                <label for="bedroom_abvgr">Bedrooms</label>
+                                <input type="number" id="bedroom_abvgr" name="bedroom_abvgr" value="3" required>
+                            </div>
+                            <div class="input-group">
+                                <label for="full_bath">Full Bathrooms</label>
+                                <input type="number" id="full_bath" name="full_bath" value="2" required>
+                            </div>
+                            <div class="input-group">
+                                <label for="half_bath">Half Bathrooms</label>
+                                <input type="number" id="half_bath" name="half_bath" value="1" required>
+                            </div>
+                            <div class="input-group">
+                                <label for="totrms_abvgrd">Total Rooms</label>
+                                <input type="number" id="totrms_abvgrd" name="totrms_abvgrd" value="8" required>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <h3>Additional Features</h3>
+                        <div class="input-row">
+                            <div class="input-group">
+                                <label for="garage_cars">Garage Capacity</label>
+                                <input type="number" id="garage_cars" name="garage_cars" value="2" required>
+                            </div>
+                            <div class="input-group">
+                                <label for="garage_area">Garage Area (sq ft)</label>
+                                <input type="number" id="garage_area" name="garage_area" value="548" required>
+                            </div>
+                            <div class="input-group">
+                                <label for="fireplaces">Fireplaces</label>
+                                <input type="number" id="fireplaces" name="fireplaces" value="0" required>
+                            </div>
+                        </div>
+                    </div>
+
+                    <input type="hidden" name="mas_vnr_area" value="196">
+                    <input type="hidden" name="low_qual_fin_sf" value="0">
+                    <input type="hidden" name="bsmt_full_bath" value="1">
+                    <input type="hidden" name="bsmt_half_bath" value="0">
+                    <input type="hidden" name="kitchen_abvgr" value="1">
+                    <input type="hidden" name="garage_yr_blt" value="2003">
+                    <input type="hidden" name="wood_deck_sf" value="0">
+                    <input type="hidden" name="open_porch_sf" value="61">
+                    <input type="hidden" name="enclosed_porch" value="0">
+                    <input type="hidden" name="three_ssn_porch" value="0">
+                    <input type="hidden" name="screen_porch" value="0">
+                    <input type="hidden" name="pool_area" value="0">
+                    <input type="hidden" name="misc_val" value="0">
+                    <input type="hidden" name="mo_sold" value="2">
+                    <input type="hidden" name="yr_sold" value="2008">
+
+                    <button type="submit" class="btn-predict" id="predict-btn">
+                        <span class="btn-text">Predict Price</span>
+                        <span class="btn-loader" style="display: none;">Predicting...</span>
+                    </button>
+                </form>
+            </div>
+
+            <div class="result-section">
+                <h2>Prediction Result</h2>
+                <div id="result-container" class="result-container">
+                    <div class="result-placeholder">
+                        <svg width="100" height="100" viewBox="0 0 100 100">
+                            <circle cx="50" cy="50" r="40" fill="none" stroke="#e0e0e0" stroke-width="4"/>
+                            <path d="M30 50 L45 65 L70 35" fill="none" stroke="#e0e0e0" stroke-width="4"/>
+                        </svg>
+                        <p>Enter property details and click "Predict Price"</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
