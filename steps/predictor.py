@@ -76,6 +76,10 @@ def predictor(
     # Convert the data into a DataFrame with the correct columns
     df = pd.DataFrame(data["data"], columns=expected_columns)
 
+    # Replace any NaN, Infinity, or -Infinity values with None for JSON compliance
+    df = df.replace([np.inf, -np.inf], np.nan)
+    df = df.where(pd.notnull(df), None)
+    
     # Convert DataFrame to JSON list for prediction
     json_list = json.loads(json.dumps(list(df.T.to_dict().values())))
     data_array = np.array(json_list)
